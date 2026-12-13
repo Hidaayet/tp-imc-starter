@@ -94,22 +94,6 @@ Exécuter ces requêtes dans phpMyAdmin après avoir importé `imc_db.sql`.
 5. Pour le test XSS demandé, insérer temporairement dans `personnes` un nom tel que `<script>alert('Piraté !')</script>` via phpMyAdmin, puis recharger la page : le code doit être affiché comme texte et ne doit pas s'exécuter. Supprimer ensuite cette donnée de test.
 6. Vérifier que les paramètres des requêtes SQL sont transmis avec `prepare()` et `execute()`.
 
-## Remise sur GitHub
-
-1. Créer un **Fork** du dépôt de l'enseignante sur son propre compte GitHub.
-2. Travailler dans la copie locale du fork.
-3. Enregistrer les modifications avec Git :
-
-```bash
-git status
-git add .
-git commit -m "feat: CRUD complet PHP PDO et securisation"
-git push
-```
-
-4. Vérifier sur GitHub que les fichiers et le dernier commit sont bien présents.
-5. Envoyer à l'enseignante le lien du dépôt personnel (fork). Le projet n'a pas besoin d'être publié sur GitHub Pages : GitHub Pages ne prend pas en charge l'exécution de PHP et MySQL.
-
 ---
 
 **Note :** les données sont des données fictives fournies pour l'exercice. L'IMC est un indicateur pédagogique général et ne constitue pas un diagnostic médical.
