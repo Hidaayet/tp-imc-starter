@@ -1,183 +1,115 @@
 # TP — Calculateur d'IMC
 
-## Partie B : Base de données & PHP/PDO
-
-**ISTMT · Université de Tunis El Manar**
+**ISTMT · Université de Tunis El Manar**  
 **Enseignante : Dr Marwa Ben Ammar**
 
----
+## Présentation
 
-## Présentation du TP
+Application web permettant d'enregistrer et de consulter l'historique des mesures d'IMC de patients. Le projet met en pratique MySQL, PHP avec PDO, les opérations CRUD, les jointures SQL et les protections contre les injections SQL et les attaques XSS.
 
-Bienvenue dans l'équipe technique du centre de nutrition ! Votre mission consiste à connecter une interface Web existante à une base de données MySQL afin de sauvegarder, consulter et sécuriser l'historique des mesures des patients. Ce TP vous permettra de mettre en pratique les notions de développement Web côté serveur, de bases de données relationnelles et de gestion de versions avec Git et GitHub.
+## Aperçu de l'application
 
-### Objectifs pédagogiques
+Les images ci-dessous sont des aperçus visuels de l'interface, présentés avec les données de démonstration du fichier `imc_db.sql`. Pour les captures de l'application réellement exécutée, lancer le projet avec XAMPP et importer la base de données.
 
-À la fin de ce TP, vous serez capables de :
-- Concevoir et manipuler une base de données relationnelle avec MySQL.
-- Écrire des requêtes SQL (`INSERT`, `SELECT`, `JOIN`, fonctions d'agrégation).
-- Établir une connexion entre PHP et MySQL avec PDO.
-- Développer des fonctionnalités CRUD.
-- Appliquer des mécanismes de sécurité contre les injections SQL et les attaques XSS.
-- Utiliser Git et GitHub pour gérer les versions d'un projet informatique.
-- Enregistrer et partager les modifications avec les commandes Git.
+### Page principale
 
-### Technologies et outils utilisés
+![Aperçu du calculateur d'IMC](screenshots/calculateur-imc-desktop.png)
 
-- HTML5, CSS3 et JavaScript.
-- PHP et PDO.
-- MySQL et phpMyAdmin.
-- Git et GitHub.
-- Visual Studio Code.
-- XAMPP.
+### Confirmation d'enregistrement
 
----
+![Message de confirmation après enregistrement](screenshots/confirmation-enregistrement.png)
 
-# Mise en route (5 min)
+## Technologies
 
-## Étape 1 — Récupération du projet avec GitHub
+- HTML5, CSS3 et JavaScript
+- PHP (PDO)
+- MySQL / MariaDB et phpMyAdmin
+- XAMPP
 
-Chaque étudiant doit disposer de son propre compte GitHub.
-1. Accéder au repository fourni par l'enseignante.
-2. Cliquer sur **Fork** pour créer une copie personnelle du projet sur son compte GitHub.
-3. Vérifier que le repository a bien été créé dans son propre compte.
+## Structure du projet
 
-## Étape 2 — Préparation de l'environnement local
-
-1. Installer Git si nécessaire : [https://git-scm.com/](https://git-scm.com/)
-2. Installer XAMPP et Visual Studio Code si nécessaire.
-3. Ouvrir Git Bash ou le terminal de VS Code.
-4. Se déplacer dans le dossier `C:\xampp\htdocs\` :
-```bash
-cd C:/xampp/htdocs
-```
-5. Cloner son propre repository GitHub (et non celui de l'enseignante) :
-```bash
-git clone https://github.com/VOTRE-NOM-GITHUB/tp-imc-starter.git
-```
-6. Accéder au dossier du projet :
-```bash
-cd tp-imc-starter
-```
-7. Ouvrir le projet dans Visual Studio Code :
-```bash
-code .
+```text
+tp-imc-starter/
+├── ajouter.php       # Validation et ajout d'une mesure
+├── connexion.php     # Connexion PDO à MySQL
+├── css/
+│   └── style.css
+├── imc_db.sql        # Création du schéma et données de démonstration
+├── index.php         # Formulaire et historique
+├── js/
+│   └── script.js     # Calcul immédiat de l'IMC côté navigateur
+├── README.md
+├── requetes.sql      # Exercices INSERT, JOIN et agrégation
+└── supprimer.php     # Suppression sécurisée d'une mesure
 ```
 
-## Étape 3 — Lancement de l'application
+## Installation et lancement avec XAMPP
 
-- Démarrer **Apache** et **MySQL** depuis le panneau de contrôle XAMPP.
-- Ouvrir le navigateur Web.
-- Tester l'application à l'adresse : `http://localhost/tp-imc-starter/index.php`
+1. Démarrer **Apache** et **MySQL** dans le panneau de contrôle XAMPP.
+2. Copier/cloner le dossier du projet dans `C:\xampp\htdocs\tp-imc-starter`.
+3. Ouvrir `http://localhost/phpmyadmin`.
+4. Importer le fichier `imc_db.sql` (onglet **Importer**). Le script crée la base `imc_db`, les tables `personnes` et `mesures`, la clé étrangère avec `ON DELETE CASCADE` et les données de démonstration.
+5. Vérifier les paramètres dans `connexion.php`. La configuration par défaut XAMPP est `localhost`, utilisateur `root`, mot de passe vide. Adapter ces valeurs si votre installation utilise un autre compte.
+6. Ouvrir `http://localhost/tp-imc-starter/index.php`.
 
-**Important :** chaque étudiant travaille sur sa propre copie locale et son propre repository GitHub. Les modifications seront enregistrées progressivement avec Git.
+Aucun serveur de déploiement externe n'est nécessaire pour ce TP : l'application PHP/MySQL se lance localement avec XAMPP.
 
----
+## Fonctionnalités réalisées
 
-# Sprint 1 : Base de données & SQL (30 min)
+- Affichage de la liste des personnes dans le menu déroulant.
+- Affichage de l'historique des mesures avec `INNER JOIN`, du plus récent au plus ancien.
+- Calcul de l'IMC côté navigateur pour prévisualisation et recalcul côté serveur avant enregistrement.
+- Catégories : Sous-poids (IMC < 18,5), Normal (18,5 à moins de 25), Surpoids (25 à moins de 30), Obésité (30 et plus).
+- Ajout d'une mesure et suppression d'une mesure avec redirection après traitement.
+- Requêtes préparées PDO pour les valeurs fournies par l'utilisateur.
+- Validation serveur des champs : personne existante, poids entre 20 et 300 kg, taille entre 0,5 et 2,5 m.
+- Échappement HTML des données affichées avec `htmlspecialchars()`.
+- Suppression déclenchée par un formulaire POST plutôt que par un lien GET, afin d'éviter une modification d'état par simple ouverture d'URL.
 
-### Exercice 5 — Concevoir la base avec phpMyAdmin
+## Base de données
 
-**Objectif :** concevoir et créer une base de données relationnelle comportant deux tables, une clé primaire et une clé étrangère.
+La base contient deux tables InnoDB :
 
-#### Travail demandé
+- `personnes` : `id` (clé primaire auto-incrémentée), `nom`, `prenom`.
+- `mesures` : `id` (clé primaire), `personne_id` (clé étrangère), `poids`, `taille`, `imc`, `categorie`, `date_mesure`.
 
-- [ ] **1.** Dans phpMyAdmin (`http://localhost/phpmyadmin`), créez la base `imc_db` avec l'interclassement `utf8mb4_general_ci`.
-- [ ] **2.** Créez la table `personnes` :
+La relation `mesures.personne_id` référence `personnes.id` avec `ON DELETE CASCADE`. Le fichier `imc_db.sql` fournit les trois patients et les cinq mesures demandés dans l'énoncé. Il évite de réinsérer les patients déjà présents et n'ajoute les mesures d'exemple que si la table `mesures` est vide.
 
-| Champ | Type | Contraintes |
-| -------- | ------------- | ---------------------------- |
-| `id` | `INT` | Clé primaire, auto-incrément |
-| `nom` | `VARCHAR(50)` | `NOT NULL` |
-| `prenom` | `VARCHAR(50)` | `NOT NULL` |
+## Requêtes de l'exercice SQL
 
-- [ ] **3.** Créez la table `mesures` (moteur InnoDB) :
+Le fichier `requetes.sql` contient :
 
-| Champ | Type | Contraintes |
-| ------------- | -------------- | ---------------------------------------------- |
-| `id` | `INT` | Clé primaire, auto-incrément |
-| `personne_id` | `INT` | `NOT NULL`, clé étrangère vers `personnes(id)` |
-| `poids` | `DECIMAL(5,1)` | `NOT NULL` |
-| `taille` | `DECIMAL(3,2)` | `NOT NULL` |
-| `imc` | `DECIMAL(4,1)` | `NOT NULL` |
-| `categorie` | `VARCHAR(20)` | `NOT NULL` |
-| `date_mesure` | `DATETIME` | Valeur par défaut : `CURRENT_TIMESTAMP` |
+1. Une insertion de mesure pour le patient `id = 1`.
+2. Une jointure `INNER JOIN` entre `personnes` et `mesures`, triée par date décroissante.
+3. Une agrégation avec `COUNT`, `AVG`, `ROUND` et `GROUP BY` pour obtenir le nombre de mesures et l'IMC moyen par patient.
 
-- [ ] **4.** Définissez la clé étrangère `mesures.personne_id → personnes.id` (onglet « Vue relationnelle ») avec l'action `ON DELETE CASCADE`, puis ouvrez le « Concepteur » pour vérifier le schéma.
-- [ ] **5.** Insérez les données de test ci-dessous, puis exportez la structure et les données dans le fichier `imc_db.sql` à la racine du projet.
+Exécuter ces requêtes dans phpMyAdmin après avoir importé `imc_db.sql`.
 
-#### Données à insérer
+## Vérifications manuelles conseillées
 
-| Table | Valeurs |
-| ----------- | --------------------------------------------------------------------------- |
-| `personnes` | `('Ben Salah', 'Amine')` ; `('Trabelsi', 'Sana')` ; `('Gharbi', 'Youssef')` |
-| `mesures` | Personne 1 : `72.5` kg, `1.75` m, `23.7`, `'Normal'` |
-| | Personne 1 : `80.0` kg, `1.75` m, `26.1`, `'Surpoids'` |
-| | Personne 2 : `52.0` kg, `1.68` m, `18.4`, `'Sous-poids'` |
-| | Personne 2 : `58.0` kg, `1.68` m, `20.5`, `'Normal'` |
-| | Personne 3 : `95.0` kg, `1.72` m, `32.1`, `'Obésité'` |
+1. Ouvrir la page et vérifier que les trois patients et les cinq mesures de démonstration apparaissent.
+2. Enregistrer une mesure avec des valeurs valides et vérifier son apparition dans l'historique.
+3. Essayer un poids inférieur à 20 ou supérieur à 300, ou une taille hors de l'intervalle 0,5–2,5 : le serveur doit refuser l'enregistrement.
+4. Supprimer une mesure et vérifier qu'elle disparaît de l'historique.
+5. Pour le test XSS demandé, insérer temporairement dans `personnes` un nom tel que `<script>alert('Piraté !')</script>` via phpMyAdmin, puis recharger la page : le code doit être affiché comme texte et ne doit pas s'exécuter. Supprimer ensuite cette donnée de test.
+6. Vérifier que les paramètres des requêtes SQL sont transmis avec `prepare()` et `execute()`.
 
-### Initiation à Git — Premier enregistrement
+## Remise sur GitHub
 
-Après la création de la base de données et du fichier `imc_db.sql`, enregistrez votre travail sur GitHub. Dans le terminal de VS Code, exécutez :
+1. Créer un **Fork** du dépôt de l'enseignante sur son propre compte GitHub.
+2. Travailler dans la copie locale du fork.
+3. Enregistrer les modifications avec Git :
 
 ```bash
 git status
 git add .
-git commit -m "feat: creation base et structure SQL"
+git commit -m "feat: CRUD complet PHP PDO et securisation"
 git push
 ```
 
-**À retenir :**
-- `git status` : vérifier les fichiers modifiés.
-- `git add .` : préparer les modifications.
-- `git commit` : enregistrer une nouvelle version localement.
-- `git push` : envoyer les modifications vers votre repository GitHub.
+4. Vérifier sur GitHub que les fichiers et le dernier commit sont bien présents.
+5. Envoyer à l'enseignante le lien du dépôt personnel (fork). Le projet n'a pas besoin d'être publié sur GitHub Pages : GitHub Pages ne prend pas en charge l'exécution de PHP et MySQL.
 
 ---
 
-# Sprint 2 : Connexion PHP / PDO (40 min)
-
-### Exercice 7 — Rendre l'application dynamique
-
-**Objectif :** connecter l'application Web à la base MySQL en utilisant PHP et PDO.
-
-#### Travail demandé
-
-- [ ] Compléter `connexion.php` pour établir la connexion PDO à `imc_db`.
-- [ ] Compléter `index.php` pour charger les patients depuis la table `personnes` dans le `<select>` et afficher l'historique dans le `<table>`.
-- [ ] Compléter `ajouter.php` pour calculer l'IMC côté serveur, insérer la mesure dans `mesures` et rediriger vers `index.php`.
-- [ ] Compléter `supprimer.php` pour supprimer une mesure via son `id` et rediriger vers `index.php`.
-
-### Git — Deuxième enregistrement
-
-Après avoir testé les fonctionnalités PHP/PDO :
-
-```bash
-git status
-git add .
-git commit -m "feat: CRUD complet PHP PDO"
-git push
-```
-
-Vérifiez sur votre compte GitHub que les dernières modifications ont bien été envoyées.
-
----
-
-# Sprint 3 : Défi Sécurité « Hack & Fix » (20 min)
-
-### Exercice 8 — Blindage de l'application
-
-**Objectif :** identifier et corriger une vulnérabilité courante dans une application Web.
-
-#### Travail demandé
-
-- [ ] **Test XSS :** Insérer un patient nommé `<script>alert('Piraté !')</script>` dans la table `personnes` via phpMyAdmin et recharger `index.php`.
-- [ ] **Fix XSS :** Protéger tous les affichages dans `index.php` avec `htmlspecialchars()`.
-
-### Git — Livraison finale
-
-Après avoir terminé les corrections de sécurité :
-1. Vérifier les fichiers modifiés avec `git status`.
-2. Enregistrer les modifications avec `git add .` et `git commit -m "fix: securisation XSS SQLi et validation serveur"`.
-3. Envoyer la dernière version sur votre dépôt GitHub avec `git push`.
+**Note :** les données sont des données fictives fournies pour l'exercice. L'IMC est un indicateur pédagogique général et ne constitue pas un diagnostic médical.

@@ -1,8 +1,19 @@
 <?php
-require_once 'connexion.php';
- 
-// TODO 1 (Ex 7) : Vérifier si $_GET['id'] existe et est un entier valide
- 
-// TODO 2 (Ex 7 & 8) : Préparer et exécuter la requête DELETE FROM mesures WHERE id = :id
- 
-// TODO 3 (Ex 7) : Rediriger vers index.php avec header()
+require_once __DIR__ . '/connexion.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: index.php');
+    exit;
+}
+
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+if ($id === false || $id === null || $id <= 0) {
+    header('Location: index.php?message=invalid');
+    exit;
+}
+
+$stmt = $pdo->prepare('DELETE FROM mesures WHERE id = :id');
+$stmt->execute(['id' => $id]);
+
+header('Location: index.php?message=deleted');
+exit;
