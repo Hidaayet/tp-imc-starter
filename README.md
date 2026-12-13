@@ -13,11 +13,11 @@ Les images ci-dessous sont des aperçus visuels de l'interface, présentés avec
 
 ### Page principale
 
-![Aperçu du calculateur d'IMC](screenshots/calculateur-imc-desktop.png)
+![Page principale](screenshots/calculateur-imc-desktop.png)
 
 ### Confirmation d'enregistrement
 
-![Message de confirmation après enregistrement](screenshots/confirmation-enregistrement.png)
+![Confirmation d'enregistrement](screenshots/confirmation-enregistrement.png)
 
 ## Technologies
 
